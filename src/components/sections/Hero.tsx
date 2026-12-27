@@ -223,14 +223,14 @@ export function Hero({ isDark }: HeroProps) {
             transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
             className="relative max-md:order-1 justify-self-start md:justify-self-end w-[220px] sm:w-[280px] md:w-[min(380px,30vw)]"
           >
-            {/* Seamless 9s loop, keyed with soft alpha: the glows are additive light, so the grid shows through them.
-                The frame leaves ~18% of room around the hex for the glows, so the image overhangs its box:
+            {/* Seamless 9.5s loop, keyed with alpha: the frame slips crooked and he straightens it.
+                The frame leaves ~18% of room around the hex for the tilt, so the image overhangs its box:
                 the hex lines up with the text edge on phones and fills the column on desktop. */}
             <img
               src={avatarPlaying ? avatarSrc : AVATAR_STILL}
               alt="Osama Tammam"
-              width={512}
-              height={512}
+              width={768}
+              height={768}
               className="block h-auto w-[130%] max-w-none pointer-events-none -my-[12%] -ms-[23%] md:-mx-[15%]"
             />
             {/* Sits in the empty corner beside the hex's lower edge, clear of the hands */}
