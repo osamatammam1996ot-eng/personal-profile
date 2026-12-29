@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
-import { PillButton } from '../ui/pill-button';
+import { HexButton } from '../ui/hex-button';
 import { SectionTitle } from '../ui/section-title';
 import { Tag } from '../ui/tag';
 import { scrollToSection } from '../../lib/scroll';
@@ -231,10 +231,10 @@ export function Portfolio({ onViewCase }: PortfolioProps) {
           <div className="h-full w-[80vw] md:w-[340px] shrink-0 snap-center flex flex-col rounded-3xl border border-border-default bg-surface-card p-7 md:p-8">
             <SectionTitle className="mt-auto">{t.portfolio.title}</SectionTitle>
             <p className="m-0 mt-auto text-base text-text-secondary leading-relaxed">{t.portfolio.desc}</p>
-            <PillButton tone="outline" onClick={() => scrollToSection('contact')} className="mt-6 self-start">
+            <HexButton tone="outline" onClick={() => scrollToSection('contact')} className="mt-6 self-start">
               {t.portfolio.request}
               <ChevronRight size={16} className="rtl:-scale-x-100" />
-            </PillButton>
+            </HexButton>
           </div>
 
           {renderedProjects.map((project, index) => (

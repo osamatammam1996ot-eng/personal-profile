@@ -5,7 +5,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { useTestimonials, type Testimonial } from '../../content/recommendations';
 import { MessageSquarePlus } from 'lucide-react';
 import { FeedbackDialog } from '../shared/FeedbackDialog';
-import { PillButton } from '../ui/pill-button';
+import { HexButton } from '../ui/hex-button';
 import { SectionTitle } from '../ui/section-title';
 import { revealUp } from '../../lib/motion';
 import { canOptimize } from '../../lib/image-hosts';
@@ -129,10 +129,10 @@ function RecommendationsContent({ recs }: { recs: Testimonial[] }) {
               {t.recommendations.sub}
             </motion.p>
             <motion.div {...revealUp(0.2)} className="mt-6">
-              <PillButton ref={addBtnRef} tone="glass" onClick={() => setFeedbackOpen(true)} aria-haspopup="dialog">
+              <HexButton ref={addBtnRef} tone="glass" onClick={() => setFeedbackOpen(true)} aria-haspopup="dialog">
                 <MessageSquarePlus size={16} className="rtl:-scale-x-100" />
                 {t.recommendations.add}
-              </PillButton>
+              </HexButton>
             </motion.div>
           </div>
           {recs.length > 1 && (

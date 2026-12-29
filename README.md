@@ -36,7 +36,7 @@ src/
   app/            routes (home, /admin, /login, /case-study/[id]) and server actions
   components/
     sections/     one component per page section (Hero, Skills, Portfolio, …)
-    ui/           shared building blocks: CTAButton, PillButton, IconButton, Tag, SectionTitle
+    ui/           shared building blocks: CTAButton, HexButton, IconButton, Tag, SectionTitle
     shared/       site-wide pieces: dialogs, 3D shapes, hex grid, cursor
     cms/          the admin panel's editors
   content/        one module per section: turns CMS data into ready-to-show text
