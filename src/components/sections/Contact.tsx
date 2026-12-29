@@ -3,6 +3,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate, useReducedMotion } from 'motion/react';
 import { DecorativeShape } from '../shared/DecorativeShape';
+import { ResumeButton } from '../shared/ResumeButton';
 import { IconButton } from '../ui/icon-button';
 import { revealUp } from '../../lib/motion';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -303,6 +304,9 @@ export function Contact({ isDark }: ContactProps) {
             >
               {withBreaks(content.note)}
             </motion.p>
+
+            {/* Phones only: bigger screens have the floating ResumeIsland */}
+            <ResumeButton className="mt-8 self-start md:hidden" />
           </motion.div>
 
           {/* 3D Decorative Shape overlapping the card's outer bottom corner (bottom left in RTL) */}

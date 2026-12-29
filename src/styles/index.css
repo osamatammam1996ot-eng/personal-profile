@@ -134,9 +134,10 @@
   /* Text */
   --text-primary: var(--ink-900);
   --text-secondary: rgba(0, 0, 0, 0.65); /* 4.5:1 pass */
-  --text-muted: rgba(0, 0, 0, 0.5);
+  /* Muted and faint still carry small text, so both stay above 4.5:1 on every surface */
+  --text-muted: rgba(0, 0, 0, 0.6);
   --text-dim: rgba(0, 0, 0, 0.55);
-  --text-faint: rgba(0, 0, 0, 0.35);
+  --text-faint: rgba(0, 0, 0, 0.57);
 
   /* Borders */
   --border-default: rgba(0, 0, 0, 0.15);
@@ -148,8 +149,8 @@
   --nav-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
   --nav-link-active: var(--burgundy-600);
   --nav-link-inactive: rgba(0, 0, 0, 0.55);
-  --footer-text: rgba(0, 0, 0, 0.4);
-  --footer-link: rgba(0, 0, 0, 0.45);
+  --footer-text: rgba(0, 0, 0, 0.57);
+  --footer-link: rgba(0, 0, 0, 0.6);
 
   /* Gradients & overlays */
   --vignette: radial-gradient(circle, transparent 30%, rgba(255, 255, 255, 0.95) 120%);
@@ -234,9 +235,10 @@
   /* Warm bone text instead of cool white: reads printed/editorial on the warm ink background */
   --text-primary: var(--bone-50);
   --text-secondary: color-mix(in srgb, var(--bone-50) 65%, transparent); /* 4.5:1 pass */
-  --text-muted: color-mix(in srgb, var(--bone-50) 45%, transparent);
+  /* Muted and faint still carry small text, so both stay above 4.5:1 on every surface */
+  --text-muted: color-mix(in srgb, var(--bone-50) 59%, transparent);
   --text-dim: color-mix(in srgb, var(--bone-50) 65%, transparent);
-  --text-faint: color-mix(in srgb, var(--bone-50) 35%, transparent);
+  --text-faint: color-mix(in srgb, var(--bone-50) 54%, transparent);
 
   --border-default: color-mix(in srgb, var(--bone-50) 15%, transparent);
   --border-strong: color-mix(in srgb, var(--bone-50) 40%, transparent);
@@ -245,8 +247,8 @@
   --nav-shadow: 0 1px 0 color-mix(in srgb, var(--bone-50) 6%, transparent);
   --nav-link-active: var(--burgundy-300);
   --nav-link-inactive: color-mix(in srgb, var(--bone-50) 65%, transparent);
-  --footer-text: color-mix(in srgb, var(--bone-50) 40%, transparent);
-  --footer-link: color-mix(in srgb, var(--bone-50) 45%, transparent);
+  --footer-text: color-mix(in srgb, var(--bone-50) 54%, transparent);
+  --footer-link: color-mix(in srgb, var(--bone-50) 59%, transparent);
 
   --vignette: radial-gradient(circle, transparent 30%, rgba(0, 0, 0, 1) 120%);
   --hero-overlay: radial-gradient(ellipse 72% 85% at 50% 50%, color-mix(in srgb, var(--burgundy-950) 65%, transparent) 0%, color-mix(in srgb, var(--burgundy-950) 38%, transparent) 60%, transparent 100%);

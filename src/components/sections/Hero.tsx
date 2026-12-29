@@ -6,6 +6,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { useHeroContent } from '../../content/hero';
 import { CTAButton } from '../ui/cta-button';
 import { IconButton } from '../ui/icon-button';
+import { ResumeButton } from '../shared/ResumeButton';
 import { scrollToSection } from '../../lib/scroll';
 
 interface HeroProps {
@@ -208,6 +209,8 @@ export function Hero({ isDark }: HeroProps) {
                   {heroCta2}
                   <ArrowUpRight size={16} className="rtl:-scale-x-100" />
                 </button>
+                {/* Phones only: bigger screens have the floating ResumeIsland */}
+                <ResumeButton className="md:hidden" />
               </motion.div>
             );
           }
