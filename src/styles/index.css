@@ -387,6 +387,19 @@
 }
 
 /* ─── COMPONENT PATTERNS ─────────────────────────────────────────────────── */
+/* Wide hexagon: flat top and bottom, pointed sides. A utility so it takes variants (before:clip-hex). */
+@utility clip-hex {
+  --hex-point: 1rem;
+  clip-path: polygon(
+    var(--hex-point) 0,
+    calc(100% - var(--hex-point)) 0,
+    100% 50%,
+    calc(100% - var(--hex-point)) 100%,
+    var(--hex-point) 100%,
+    0 50%
+  );
+}
+
 /* Multi-stop gradients and effects that can't be expressed as single
    Tailwind utilities. Every color here comes from a token above. */
 @layer utilities {

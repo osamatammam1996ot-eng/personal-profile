@@ -197,7 +197,7 @@ export function Hero({ isDark }: HeroProps) {
                   {heroCta1}
                   <ArrowRight
                     size={16}
-                    className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                    className="transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
                   />
                 </CTAButton>
                 <button
