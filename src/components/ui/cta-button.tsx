@@ -2,15 +2,9 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from './utils';
 
-/**
- * The hexagon is a ::before layer, so the button itself isn't clipped and the
- * keyboard focus outline (a slightly larger hexagon behind it, ::after) stays visible.
- */
 const ctaButtonVariants = cva(
-  'group relative isolate inline-flex items-center justify-center gap-3 whitespace-nowrap px-9 py-4 ' +
-    'text-base font-semibold cursor-pointer outline-none transition-colors duration-200 [&_svg]:shrink-0 ' +
-    'before:absolute before:inset-0 before:-z-10 before:clip-hex before:transition-[background-color,filter] before:duration-200 ' +
-    'after:absolute after:-inset-[3px] after:-z-20 after:clip-hex focus-visible:after:bg-text-primary ' +
+  'group hex-frame relative inline-flex items-center justify-center gap-3 whitespace-nowrap px-9 py-4 ' +
+    'text-base font-semibold cursor-pointer transition-colors duration-200 [&_svg]:shrink-0 ' +
     'disabled:opacity-50 disabled:cursor-not-allowed',
   {
     variants: {

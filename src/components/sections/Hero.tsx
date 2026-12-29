@@ -241,7 +241,7 @@ export function Hero({ isDark }: HeroProps) {
               aria-pressed={!avatarPlaying}
               aria-label={avatarToggleLabel}
               title={avatarToggleLabel}
-              className="absolute bottom-[2%] end-[-2%] z-10 max-md:size-8"
+              className="absolute bottom-[2%] end-[-2%] z-10 max-md:h-8"
             >
               {avatarPlaying
                 ? <Pause size={14} fill="currentColor" strokeWidth={0} />

@@ -163,8 +163,6 @@
   --shadow-tilt-card: 0 8px 32px color-mix(in srgb, var(--brand) 10%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --shadow-glow-brand: 0 0 10px color-mix(in srgb, var(--brand) 70%, transparent);
   --shadow-glow-soft: 0 0 16px color-mix(in srgb, var(--brand) 30%, transparent);
-  --shadow-island: 0 12px 40px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  --shadow-island-hover: 0 16px 50px color-mix(in srgb, var(--brand) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 
   /* Canvas & WebGL (read at runtime by src/lib/theme-tokens.ts — plain colors only) */
   --canvas-halo: rgba(255, 255, 255, 0.8);
@@ -256,7 +254,6 @@
   --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.3);
   --shadow-floating: 0 16px 40px rgba(0, 0, 0, 0.6);
   --shadow-tilt-card: 0 8px 40px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --shadow-island: 0 12px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
   --canvas-halo: rgba(0, 0, 0, 0.8);
 }
@@ -381,23 +378,60 @@
   --shadow-tilt: var(--shadow-tilt-card);
   --shadow-glow-brand: var(--shadow-glow-brand);
   --shadow-glow-soft: var(--shadow-glow-soft);
-  --shadow-island: var(--shadow-island);
-  --shadow-island-hover: var(--shadow-island-hover);
   --drop-shadow-cursor: 0 0 8px var(--cursor-glow), 0 0 20px var(--cursor-glow);
 }
 
 /* ─── COMPONENT PATTERNS ─────────────────────────────────────────────────── */
-/* Wide hexagon: flat top and bottom, pointed sides. A utility so it takes variants (before:clip-hex). */
+/* The site's button shape: a hexagon with a flat top and bottom and pointed sides.
+   --hex-point is the depth of the points: about 0.29 x the height, or 25% of the width for icon-only buttons. */
 @utility clip-hex {
-  --hex-point: 1rem;
   clip-path: polygon(
-    var(--hex-point) 0,
-    calc(100% - var(--hex-point)) 0,
+    var(--hex-point, 1rem) 0,
+    calc(100% - var(--hex-point, 1rem)) 0,
     100% 50%,
-    calc(100% - var(--hex-point)) 100%,
-    var(--hex-point) 100%,
+    calc(100% - var(--hex-point, 1rem)) 100%,
+    var(--hex-point, 1rem) 100%,
     0 50%
   );
+}
+
+/* Hexagon button surface. Color the fill with before:bg-* and the outline with after:bg-*.
+   Both are layers behind the content, so the button itself isn't clipped. It needs a position (relative, absolute…).
+   The outline is the hexagon with a smaller one cut out; 1.155 and 0.577 keep its slanted sides as thick as the flat ones. */
+@utility hex-frame {
+  isolation: isolate;
+  outline: none;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    transition: background-color 0.2s, filter 0.2s;
+  }
+
+  &::before {
+    @apply clip-hex;
+  }
+
+  &::after {
+    --p: var(--hex-point, 1rem);
+    --line: 1px;
+    --tip: calc(var(--line) * 1.155);
+    --in: calc(var(--p) + var(--line) * 0.577);
+    clip-path: polygon(
+      evenodd,
+      var(--p) 0, calc(100% - var(--p)) 0, 100% 50%, calc(100% - var(--p)) 100%, var(--p) 100%, 0 50%, var(--p) 0,
+      var(--in) var(--line), calc(100% - var(--in)) var(--line), calc(100% - var(--tip)) 50%,
+      calc(100% - var(--in)) calc(100% - var(--line)), var(--in) calc(100% - var(--line)), var(--tip) 50%, var(--in) var(--line)
+    );
+  }
+
+  &:focus-visible::after {
+    --line: 2px;
+    background-color: var(--text-primary);
+  }
 }
 
 /* Multi-stop gradients and effects that can't be expressed as single

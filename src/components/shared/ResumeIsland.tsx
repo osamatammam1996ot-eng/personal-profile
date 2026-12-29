@@ -49,11 +49,15 @@ export function ResumeIsland() {
         whileHover={reduceMotion ? undefined : { scale: 1.05 }}
         whileTap={reduceMotion ? undefined : { scale: 0.96 }}
         transition={ISLAND_SPRING}
-        className="group pointer-events-auto relative isolate flex items-center gap-3 overflow-hidden rounded-full border border-text-primary/15 bg-surface-glass py-1.5 ps-5 pe-1.5 text-sm font-semibold text-text-primary shadow-island backdrop-blur-xl backdrop-saturate-150 outline-none transition-[gap,padding,box-shadow,border-color,color] duration-500 hover:gap-4 hover:ps-6 hover:border-brand-light/40 hover:text-on-brand hover:shadow-island-hover focus-visible:ring-2 focus-visible:ring-brand md:text-base"
+        className="group hex-frame pointer-events-auto relative flex items-center gap-3 py-1.5 ps-7 pe-2 text-sm font-semibold text-text-primary transition-[gap,padding,color] duration-500 before:bg-surface-glass before:backdrop-blur-xl before:backdrop-saturate-150 after:bg-text-primary/15 hover:gap-4 hover:ps-8 hover:after:bg-brand-light/40 hover:text-on-brand md:text-base"
       >
+        {/* Soft shadow in the hexagon's shape; turns into a brand glow on hover */}
+        <span aria-hidden className="absolute inset-0 -z-20 translate-y-3 opacity-50 blur-xl">
+          <span className="block size-full clip-hex bg-scrim transition-colors duration-500 group-hover:bg-brand" />
+        </span>
         {/* Colour layers: flowing brand fill + pointer-follow highlight, both fade in on hover */}
-        <span aria-hidden className="resume-island-fill absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
-        <span aria-hidden className="resume-island-glow absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <span aria-hidden className="resume-island-fill clip-hex absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+        <span aria-hidden className="resume-island-glow clip-hex absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         {/* Glass edge highlight */}
         <span aria-hidden className="absolute inset-x-6 top-0 -z-10 h-px bg-linear-to-r from-transparent via-text-primary/40 to-transparent" />
 
@@ -62,7 +66,7 @@ export function ResumeIsland() {
         {/* Download icon: the arrow drops through the tray on click */}
         <span
           aria-hidden
-          className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-brand text-on-brand transition-colors duration-500 group-hover:bg-on-brand group-hover:text-brand md:size-10"
+          className="relative grid h-9 aspect-[1.155] shrink-0 place-items-center clip-hex [--hex-point:25%] bg-brand text-on-brand transition-colors duration-500 group-hover:bg-on-brand group-hover:text-brand md:h-10"
         >
           <span className="transition-transform duration-300 group-hover:translate-y-0.5">
             <span ref={arrowRef} className="block">

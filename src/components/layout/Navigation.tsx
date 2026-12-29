@@ -123,7 +123,7 @@ export function Navigation({ isDark, onToggleDark }: NavigationProps) {
           {/* Language toggle */}
           <motion.button
             onClick={toggleLang}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-[color,background-color,box-shadow] duration-200 bg-brand-accent/10 border border-brand-accent/25 text-brand-accent dark:text-brand-light hover:shadow-glow-soft"
+            className="hex-frame relative flex h-9 items-center gap-1.5 px-5 [--hex-point:0.65rem] cursor-pointer transition-[color,filter] duration-200 before:bg-brand-accent/10 after:bg-brand-accent/25 text-brand-accent dark:text-brand-light hover:[filter:drop-shadow(var(--shadow-glow-soft))]"
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.95 }}
             title={t.nav.switchLang}
