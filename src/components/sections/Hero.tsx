@@ -194,10 +194,11 @@ export function Hero({ isDark }: HeroProps) {
                 className="flex flex-wrap items-center gap-x-7 gap-y-4"
               >
                 <CTAButton onClick={() => scrollToSection('work')}>
-                  <span className="flex items-center gap-2">
-                    {heroCta1}
-                    <ArrowRight size={15} className="transition-transform duration-200 rtl:-scale-x-100" />
-                  </span>
+                  {heroCta1}
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                  />
                 </CTAButton>
                 <button
                   type="button"

@@ -168,7 +168,7 @@ export function FeedbackDialog({ open, onClose }: { open: boolean; onClose: () =
                   <CTAButton type="button" variant="secondary" onClick={onClose} disabled={status === 'sending'}>
                     {t.feedback.cancel}
                   </CTAButton>
-                  <CTAButton type="submit" disabled={!canSend} className="disabled:opacity-50 disabled:cursor-not-allowed">
+                  <CTAButton type="submit" disabled={!canSend}>
                     {status === 'sending' ? t.feedback.sending : t.feedback.send}
                   </CTAButton>
                 </div>

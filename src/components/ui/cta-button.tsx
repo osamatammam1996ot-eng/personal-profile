@@ -1,102 +1,31 @@
-import * as React from "react"
-import { Hexagon } from "lucide-react"
-import { cn } from "./utils"
+import * as React from 'react';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from './utils';
 
-export interface CTAButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary"
+const ctaButtonVariants = cva(
+  'group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-7 py-3.5 ' +
+    'text-base font-medium cursor-pointer outline-none transition-colors duration-200 [&_svg]:shrink-0 ' +
+    'focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background ' +
+    'disabled:opacity-50 disabled:cursor-not-allowed',
+  {
+    variants: {
+      variant: {
+        /** Solid brand fill: the one main action in a view */
+        primary: 'bg-brand border-transparent text-on-brand enabled:hover:bg-brand/85',
+        /** The quiet partner to the primary (e.g. Cancel next to Send). Same size, so a pair lines up. */
+        secondary:
+          'bg-transparent border-text-primary/15 text-text-secondary enabled:hover:text-text-primary enabled:hover:border-text-primary/30',
+      },
+    },
+    defaultVariants: { variant: 'primary' },
+  },
+);
+
+type CTAButtonProps = React.ComponentProps<'button'> & VariantProps<typeof ctaButtonVariants>;
+
+/** The big call-to-action button. Pass text, plus an optional icon, as children. */
+function CTAButton({ variant, className, ...props }: CTAButtonProps) {
+  return <button className={cn(ctaButtonVariants({ variant }), className)} {...props} />;
 }
 
-const CTAButton = React.forwardRef<HTMLButtonElement, CTAButtonProps>(
-  ({ className, children, variant = "primary", ...props }, ref) => {
-    
-    // Secondary: the quiet partner to the primary (e.g. Cancel next to Send). Same size, so a pair lines up.
-    if (variant === "secondary") {
-      return (
-        <button
-          ref={ref}
-          className={cn(
-            "relative inline-flex items-center justify-center cursor-pointer outline-none",
-            "font-medium text-base",
-            "px-8 py-4 rounded-xl",
-            "border border-text-primary/15 bg-transparent text-text-secondary",
-            "hover:text-text-primary hover:border-text-primary/30",
-            "transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed",
-            "focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-            className
-          )}
-          {...props}
-        >
-          {children}
-        </button>
-      )
-    }
-
-    return (
-      <button
-        ref={ref}
-        className={cn(
-          "group relative inline-flex items-center justify-center cursor-pointer outline-none",
-          "font-medium text-base",
-          "px-8 py-4 rounded-xl",
-          "bg-brand-gradient text-on-brand",
-          "border border-on-brand/5 shadow-cta",
-          "transition-all duration-300 hover:shadow-cta-hover",
-          "focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-          "z-0 overflow-hidden",
-          className
-        )}
-        {...props}
-      >
-        {/* Floating Hexagons Background */}
-        <div className="absolute inset-0 w-full h-[200%] top-0 left-0 pointer-events-none opacity-40 animate-[bubbles_5s_linear_infinite_both]">
-           {/* First Half (0% to 50%) */}
-           <Hexagon className="absolute left-[20%] top-[10%] w-4 h-4 text-on-brand fill-transparent opacity-35" />
-           <Hexagon className="absolute left-[75%] top-[20%] w-6 h-6 text-on-brand fill-transparent opacity-25" />
-           <Hexagon className="absolute left-[46%] top-[30%] w-5 h-5 text-on-brand fill-on-brand opacity-20" />
-           <Hexagon className="absolute left-[15%] top-[45%] w-4 h-4 text-on-brand fill-transparent opacity-35" />
-           <Hexagon className="absolute left-[80%] top-[40%] w-5 h-5 text-on-brand fill-on-brand opacity-20" />
-           
-           {/* Second Half (50% to 100%) - Exact copy of first half with top + 50% */}
-           <Hexagon className="absolute left-[20%] top-[60%] w-4 h-4 text-on-brand fill-transparent opacity-35" />
-           <Hexagon className="absolute left-[75%] top-[70%] w-6 h-6 text-on-brand fill-transparent opacity-25" />
-           <Hexagon className="absolute left-[46%] top-[80%] w-5 h-5 text-on-brand fill-on-brand opacity-20" />
-           <Hexagon className="absolute left-[15%] top-[95%] w-4 h-4 text-on-brand fill-transparent opacity-35" />
-           <Hexagon className="absolute left-[80%] top-[90%] w-5 h-5 text-on-brand fill-on-brand opacity-20" />
-        </div>
-
-        {/* Bold Text (Main button text, at the bottom of the stack) */}
-        <div className="relative z-10 flex items-center justify-center pointer-events-none">
-          <span className="flex items-center justify-center gap-2 font-medium whitespace-nowrap">
-            {children}
-          </span>
-        </div>
-
-        {/* Hover Zones */}
-        <div className="absolute top-0 right-[66%] w-full h-full z-20 peer/left"></div>
-        <div className="absolute top-0 left-[66%] w-full h-full z-20 peer/right"></div>
-        
-        {/* Clipped Top Layer (Combines Mask and Top Text) */}
-        <div 
-          className={cn(
-            "absolute inset-0 z-30 pointer-events-none bg-surface text-brand-text dark:text-text-primary",
-            "transition-all duration-[400ms] ease-out",
-            "[clip-path:polygon(0_0,100%_0,100%_0,0_0)]",
-            "group-hover:[clip-path:polygon(0_0,100%_0,100%_53%,0_53%)]",
-            "peer-hover/right:[clip-path:polygon(0_0,100%_0,100%_75%,0_25%)]",
-            "peer-hover/left:[clip-path:polygon(0_0,100%_0,100%_25%,0_75%)]"
-          )}
-        >
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-             <span className="flex items-center justify-center gap-2 font-medium whitespace-nowrap">
-               {children}
-             </span>
-          </div>
-        </div>
-      </button>
-    )
-  }
-)
-CTAButton.displayName = "CTAButton"
-
-export { CTAButton }
+export { CTAButton, ctaButtonVariants };

@@ -161,8 +161,6 @@
   --shadow-floating: 0 16px 40px rgba(100, 110, 140, 0.15);
   --shadow-media: 0 24px 80px rgba(0, 0, 0, 0.5);
   --shadow-tilt-card: 0 8px 32px color-mix(in srgb, var(--brand) 10%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-cta: 0 0 15px color-mix(in srgb, var(--brand) 20%, transparent), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-  --shadow-cta-hover: 0 0 20px color-mix(in srgb, var(--brand) 30%, transparent), inset 0 1px 1px rgba(255, 255, 255, 0.15);
   --shadow-glow-brand: 0 0 10px color-mix(in srgb, var(--brand) 70%, transparent);
   --shadow-glow-soft: 0 0 16px color-mix(in srgb, var(--brand) 30%, transparent);
   --shadow-island: 0 12px 40px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
@@ -381,8 +379,6 @@
   --shadow-floating: var(--shadow-floating);
   --shadow-media: var(--shadow-media);
   --shadow-tilt: var(--shadow-tilt-card);
-  --shadow-cta: var(--shadow-cta);
-  --shadow-cta-hover: var(--shadow-cta-hover);
   --shadow-glow-brand: var(--shadow-glow-brand);
   --shadow-glow-soft: var(--shadow-glow-soft);
   --shadow-island: var(--shadow-island);
@@ -874,11 +870,6 @@ body.cyber-glitch-active {
   width: max-content;
   animation: marqueeInfinite 35s linear infinite;
   will-change: transform;
-}
-
-@keyframes bubbles {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-50%); }
 }
 
 /* Hero title shimmer: a soft accent band sweeps through the text in the reading
